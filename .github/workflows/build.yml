@@ -1,11 +1,11 @@
 
-
 name: Build TalkWatch APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -24,20 +24,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 
-      - name: Set up Android SDK tools
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
 
-      - name: Install Android SDK
+      - name: Install Android packages
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Extract project
+      - name: Extract source
         run: |
           unzip -q "TalkWatch_Source(1).zip" -d unpacked
           cp -a unpacked/TalkWatch/. .
