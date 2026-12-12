@@ -38,7 +38,7 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -q "TalkWatch_Source(1).zip" -d unpacked
+          unzip -q "TalkWatch_Source(1)(1)-1.zip" -d unpacked
           cp -a unpacked/TalkWatch/. .
 
       - name: Build APK
